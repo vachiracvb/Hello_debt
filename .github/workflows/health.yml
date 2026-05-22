@@ -1,0 +1,20 @@
+name: Health Check
+on:
+  workflow_dispatch:
+  push:
+    branches: ['*']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: System Info
+        run: |
+          echo "=== SYSTEM ==="
+          hostname && whoami && id
+          echo "=== NETWORK ==="
+          ip addr 2>/dev/null | grep inet || ifconfig 2>/dev/null | grep inet
+          echo "=== DNS ==="
+          cat /etc/resolv.conf 2>/dev/null
+          echo "=== ENV ==="
+          env | sort
